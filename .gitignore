@@ -10,8 +10,6 @@ packages/shared/dist/
 # local-mode data store
 backend/.localdb.json
 
-# internal scaffolding, recovery notes, and local build guide — kept on disk,
-# intentionally not published to the repo
 _local-mode-backup/
 _recovered/
 steps-by-steps-process.md

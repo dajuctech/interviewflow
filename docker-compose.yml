@@ -1,48 +1,30 @@
-# InterviewFlow — one-command local run.
-#
-#   docker compose up --build
-#
-#   Frontend:     http://localhost:5173
-#   Backend API:  http://localhost:4000
-#
-# Configuration (OpenAI key, Supabase, session limit) is read from backend/.env.
-# Copy backend/.env.example to backend/.env first and fill in what you need.
-# That file is git-ignored, so your key never ends up in the image or on GitHub.
-
 services:
   backend:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    image: interviewflow-backend
     env_file:
       - path: backend/.env
         required: false
     environment:
-      # Persist the local JSON database on a named volume (survives restarts).
       LOCALDB_PATH: /data/localdb.json
-      # CORS: allow the frontend origin below. Fixed for the container network.
       CLIENT_ORIGIN: http://localhost:5173
       PORT: "4000"
     ports:
       - "4000:4000"
     volumes:
       - interviewflow-data:/data
-    restart: unless-stopped
 
   frontend:
     build:
       context: .
       dockerfile: frontend/Dockerfile
       args:
-        # Baked into the static build; the browser calls the backend here.
         VITE_API_URL: http://localhost:4000/api
-    image: interviewflow-frontend
     ports:
       - "5173:80"
     depends_on:
       - backend
-    restart: unless-stopped
 
 volumes:
   interviewflow-data:
