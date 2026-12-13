@@ -1,0 +1,27 @@
+# Keep the build context small and secret-free.
+# node_modules are reinstalled inside the image; .env/.localdb never ship.
+node_modules
+**/node_modules
+dist
+**/dist
+coverage
+**/coverage
+
+.git
+.github
+.gitignore
+
+.env
+**/.env
+.env.local
+**/.env.local
+backend/.localdb.json
+
+*.log
+.DS_Store
+
+# Not needed at build/runtime
+_local-mode-backup
+_recovered
+supabase
+*.md

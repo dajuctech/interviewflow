@@ -21,6 +21,23 @@ backend runs on http://localhost:4000.
 
 > To run the servers separately: `npm run dev:backend` and `npm run dev:frontend`.
 
+## Run with Docker
+
+Prefer containers? You can run the whole app with one command — no local Node setup needed, just Docker.
+
+```bash
+cp backend/.env.example backend/.env   # first time only (edit it to add an OpenAI key, optional)
+docker compose up --build
+```
+
+Then open **http://localhost:5173** (the backend API is on http://localhost:4000).
+
+- The **frontend** is built with Vite and served by nginx.
+- The **backend** runs the API and reads its config from `backend/.env` (git-ignored, so your key stays out of the image and off GitHub).
+- Your local database is kept on a named volume (`interviewflow-data`), so accounts and interviews survive restarts.
+
+Stop it with `Ctrl+C`, or `docker compose down` (add `-v` to also wipe the database volume).
+
 ## Optional: use a real AI model
 
 The offline generator keeps the full flow working, but a real model writes sharper, more tailored
