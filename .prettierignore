@@ -1,0 +1,8 @@
+node_modules
+**/dist
+coverage
+_local-mode-backup
+_recovered
+*.md
+package-lock.json
+.localdb.json
